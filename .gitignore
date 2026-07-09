@@ -1,0 +1,38 @@
+# Secrets — nunca subir
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data / local DB
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+dist/
+build/
+
+# Local dumps
+*.csv
+*.xlsx
+dump/

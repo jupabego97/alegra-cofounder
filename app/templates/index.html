@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AC</div>
+        <div>
+          <div class="brand-name">{{ app_name }}</div>
+          <div class="brand-sub">Colombia · Alegra</div>
+        </div>
+      </div>
+
+      <button id="btn-new" class="btn btn-primary" type="button">Nueva conversación</button>
+
+      <div class="status-box">
+        <div class="status-row">
+          <span>OpenAI</span>
+          <span class="pill {% if openai_ok %}ok{% else %}bad{% endif %}">{% if openai_ok %}OK{% else %}Falta config{% endif %}</span>
+        </div>
+        <div class="status-row">
+          <span>Alegra</span>
+          <span class="pill {% if alegra_ok %}ok{% else %}bad{% endif %}">{% if alegra_ok %}OK{% else %}Falta config{% endif %}</span>
+        </div>
+        {% if access_gate %}
+        <div class="status-row">
+          <span>Acceso</span>
+          <span class="pill ok">Protegido</span>
+        </div>
+        <form method="post" action="/logout" style="margin:0;">
+          <button class="chip" type="submit">Cerrar sesión</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <div class="hints">
+        <p>Prueba:</p>
+        <button type="button" class="chip" data-prompt="¿Quién me debe? Muestra cartera vencida.">Cartera vencida</button>
+        <button type="button" class="chip" data-prompt="Dame un briefing de la empresa.">Briefing</button>
+        <button type="button" class="chip" data-prompt="¿Qué productos tienen stock bajo (≤5)?">Stock bajo</button>
+        <button type="button" class="chip" data-prompt="Resume las ventas de los últimos 30 días.">Ventas 30 días</button>
+      </div>
+
+      <ul id="session-list" class="session-list"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="chat-title">Nueva conversación</h1>
+        <p class="topbar-note">Las escrituras en Alegra requieren tu confirmación.</p>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <section id="approvals" class="approvals hidden"></section>
+
+      <form id="chat-form" class="composer">
+        <textarea id="message-input" rows="1" placeholder="Pregunta sobre facturas, cartera, stock, clientes…" required></textarea>
+        <button type="submit" id="btn-send" class="btn btn-send">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    window.APP_BOOT = {
+      country: "{{ country }}",
+      alegraOk: {{ 'true' if alegra_ok else 'false' }},
+      openaiOk: {{ 'true' if openai_ok else 'false' }}
+    };
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
