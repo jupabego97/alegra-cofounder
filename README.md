@@ -76,7 +76,12 @@ Abre http://localhost:8000 — si hay `APP_ACCESS_TOKEN`, primero verás `/login
 ## Railway
 
 1. Conecta este repo en Railway.
-2. Variables (Settings → Variables), **nunca** en el código:
+2. En **Settings → Deploy**, el Start Command debe ser exactamente:
+   ```
+   python start.py
+   ```
+   Si ves `uvicorn ... --port ${PORT:-8000}`, **bórralo** (es un override viejo) o reemplázalo por `python start.py`.
+3. Variables (Settings → Variables), **nunca** en el código:
 
 | Variable | Requerida |
 |---|---|
